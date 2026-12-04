@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CelMind/predict-ai-tsfm-1/blob/main/benchmarks/results.schema.json",
+  "title": "predictai-tsfm benchmark result",
+  "description": "One evaluation run: provenance, task settings, per-task scores of every forecaster and their aggregation. An undefined metric is null, never a substituted number.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark",
+    "created_at",
+    "code",
+    "environment",
+    "protocol",
+    "tasks",
+    "models"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "description"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }
+      }
+    },
+    "created_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["package", "version", "commit", "uncommitted_changes"],
+      "properties": {
+        "package": { "const": "predictai-tsfm" },
+        "version": { "type": "string" },
+        "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "uncommitted_changes": { "type": ["boolean", "null"] }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "platform", "machine", "numpy", "pandas", "torch"],
+      "properties": {
+        "python": { "type": "string" },
+        "platform": { "type": "string" },
+        "machine": { "type": "string" },
+        "numpy": { "type": ["string", "null"] },
+        "pandas": { "type": ["string", "null"] },
+        "torch": { "type": ["string", "null"] }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evaluation", "metrics", "task_score", "aggregation", "baseline"],
+      "properties": {
+        "evaluation": { "type": "string" },
+        "metrics": { "type": "string" },
+        "task_score": { "type": "string" },
+        "aggregation": { "type": "string" },
+        "baseline": { "type": "string" }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task",
+          "dataset",
+          "n_series",
+          "frequency",
+          "horizon",
+          "n_windows",
+          "step",
+          "season_length",
+          "context_length",
+          "coverage_level",
+          "covariates"
+        ],
+        "properties": {
+          "task": { "type": "string", "minLength": 1 },
+          "dataset": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256", "provenance"],
+            "properties": {
+              "path": { "type": "string" },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "provenance": { "type": "string", "minLength": 1 }
+            }
+          },
+          "n_series": { "type": "integer", "minimum": 1 },
+          "frequency": { "type": "array", "items": { "type": "string" } },
+          "horizon": { "type": "integer", "minimum": 1 },
+          "n_windows": { "type": "integer", "minimum": 1 },
+          "step": { "type": "integer", "minimum": 1 },
+          "season_length": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+          "context_length": { "type": ["integer", "string", "null"] },
+          "coverage_level": { "type": ["number", "null"], "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+          "covariates": { "type": "string" }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "kind",
+          "setting",
+          "checkpoint",
+          "device",
+          "dtype",
+          "batch_size",
+          "quantile_levels",
+          "results",
+          "aggregate"
+        ],
+        "properties": {
+          "model": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["tsfm", "baseline"] },
+          "setting": { "type": "string" },
+          "checkpoint": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["model_id", "revision", "digest"],
+                "properties": {
+                  "model_id": { "type": "string" },
+                  "revision": { "type": "string" },
+                  "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+                }
+              }
+            ]
+          },
+          "device": { "type": ["string", "null"] },
+          "dtype": { "type": ["string", "null"] },
+          "batch_size": { "type": ["integer", "null"] },
+          "quantile_levels": {
+            "type": "array",
+            "items": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 }
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["task", "failed", "error"],
+                  "properties": {
+                    "task": { "type": "string" },
+                    "failed": { "const": true },
+                    "error": { "type": "string" }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "task",
+                    "failed",
+                    "error",
+                    "mase",
+                    "sql",
+                    "wql",
+                    "mae",
+                    "coverage",
+                    "n_series",
+                    "n_series_undefined",
+                    "elapsed_seconds"
+                  ],
+                  "properties": {
+                    "task": { "type": "string" },
+                    "failed": { "const": false },
+                    "error": { "type": "null" },
+                    "mase": { "type": ["number", "null"], "minimum": 0 },
+                    "sql": { "type": ["number", "null"], "minimum": 0 },
+                    "wql": { "type": ["number", "null"], "minimum": 0 },
+                    "mae": { "type": ["number", "null"], "minimum": 0 },
+                    "coverage": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+                    "n_series": { "type": "integer", "minimum": 1 },
+                    "n_series_undefined": {
+                      "type": "object",
+                      "additionalProperties": { "type": "integer", "minimum": 0 }
+                    },
+                    "elapsed_seconds": { "type": "number", "minimum": 0 }
+                  }
+                }
+              ]
+            }
+          },
+          "aggregate": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["relative", "skill", "n_tasks", "n_clipped", "excluded"],
+              "properties": {
+                "relative": { "type": ["number", "null"] },
+                "skill": { "type": ["number", "null"] },
+                "n_tasks": { "type": "integer", "minimum": 0 },
+                "n_clipped": { "type": "integer", "minimum": 0 },
+                "excluded": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "record_version": 1,
+  "model_id": "tsfm-1",
+  "display_name": "Predict.ai TSFM-1",
+  "status": "released",
+  "default_revision": "tsfm-1-224m-v1",
+  "revisions": {
+    "tsfm-1-4m-v1": {
+      "manifest_version": 1,
+      "model_id": "tsfm-1",
+      "revision": "tsfm-1-4m-v1",
+      "implementation": "tsfm1_dhf_v1",
+      "config_file": "config.json",
+      "weights_file": "model.safetensors",
+      "files": {
+        "config.json": {
+          "sha256": "efc08b25f1e2065d8ed2ea232a53430adb918e188fa31021ddea6bc13b3025ab",
+          "size": 478
+        },
+        "model.safetensors": {
+          "sha256": "622b3c3f60d2822eea47918ac80a0f2449b280dfcac31772014f4a588a485ca2",
+          "size": 15501248
+        }
+      },
+      "spec": {
+        "min_context": 1,
+        "max_context": 32768,
+        "max_horizon": 720,
+        "quantile_levels": [
+          0.01,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          0.99
+        ],
+        "point_statistic": "median",
+        "accepts_missing_values": true,
+        "parameter_count": 3872072,
+        "architecture": "Hybrid DHF Transformer (8T+4C, d=168, patch=16)"
+      },
+      "runtime": {
+        "framework": "torch",
+        "dtypes": [
+          "float32",
+          "bfloat16"
+        ],
+        "devices": [
+          "cpu",
+          "cuda",
+          "mps"
+        ]
+      },
+      "metadata": {
+        "license": "CC-BY-NC-4.0",
+        "non_commercial_only": true
+      }
+    },
+    "tsfm-1-10m-v1": {
+      "manifest_version": 1,
+      "model_id": "tsfm-1",
+      "revision": "tsfm-1-10m-v1",
+      "implementation": "tsfm1_dhf_v1",
+      "config_file": "config.json",
+      "weights_file": "model.safetensors",
+      "files": {
+        "config.json": {
+          "sha256": "3d33c347a0e6c7acd7fc663d8ee606193fddeedb85ca8a55becd0de627d8d5bd",
+          "size": 478
+        },
+        "model.safetensors": {
+          "sha256": "f6690caab90e429e9b940e75e084a1261ced25847dd07b274f2aadb13e701f82",
+          "size": 39969208
+        }
+      },
+      "spec": {
+        "min_context": 1,
+        "max_context": 32768,
+        "max_horizon": 720,
+        "quantile_levels": [
+          0.01,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          0.99
+        ],
+        "point_statistic": "median",
+        "accepts_missing_values": true,
+        "parameter_count": 9987584,
+        "architecture": "Hybrid DHF Transformer (12T+6C, d=224, patch=16)"
+      },
+      "runtime": {
+        "framework": "torch",
+        "dtypes": [
+          "float32",
+          "bfloat16"
+        ],
+        "devices": [
+          "cpu",
+          "cuda",
+          "mps"
+        ]
+      },
+      "metadata": {
+        "license": "CC-BY-NC-4.0",
+        "non_commercial_only": true
+      }
+    },
+    "tsfm-1-28m-v1": {
+      "manifest_version": 1,
+      "model_id": "tsfm-1",
+      "revision": "tsfm-1-28m-v1",
+      "implementation": "tsfm1_dhf_v1",
+      "config_file": "config.json",
+      "weights_file": "model.safetensors",
+      "files": {
+        "config.json": {
+          "sha256": "3b8952cd7cac68d97e7c47cbccc1ea3bd02f5dd407de40aa97d5e937c5fb1c83",
+          "size": 478
+        },
+        "model.safetensors": {
+          "sha256": "fd1c4a2d89295443418f89fe1d8cb498dbdcab6efeaf97550d3ddf6d683ee968",
+          "size": 107549592
+        }
+      },
+      "spec": {
+        "min_context": 1,
+        "max_context": 32768,
+        "max_horizon": 720,
+        "quantile_levels": [
+          0.01,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          0.99
+        ],
+        "point_statistic": "median",
+        "accepts_missing_values": true,
+        "parameter_count": 26882648,
+        "architecture": "Hybrid DHF Transformer (12T+6C, d=368, patch=16)"
+      },
+      "runtime": {
+        "framework": "torch",
+        "dtypes": [
+          "float32",
+          "bfloat16"
+        ],
+        "devices": [
+          "cpu",
+          "cuda",
+          "mps"
+        ]
+      },
+      "metadata": {
+        "license": "CC-BY-NC-4.0",
+        "non_commercial_only": true
+      }
+    },
+    "tsfm-1-120m-v1": {
+      "manifest_version": 1,
+      "model_id": "tsfm-1",
+      "revision": "tsfm-1-120m-v1",
+      "implementation": "tsfm1_dhf_v1",
+      "config_file": "config.json",
+      "weights_file": "model.safetensors",
+      "files": {
+        "config.json": {
+          "sha256": "6577e67c5a8754e346949faf5b6fae50192d57fe3c8ca2832a4378bed5fbc215",
+          "size": 480
+        },
+        "model.safetensors": {
+          "sha256": "023255bc9ca2c90722756bccb473c58a78a9f49597e6502d4d6c2269d83595d0",
+          "size": 481573336
+        }
+      },
+      "spec": {
+        "min_context": 1,
+        "max_context": 32768,
+        "max_horizon": 720,
+        "quantile_levels": [
+          0.01,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          0.99
+        ],
+        "point_statistic": "median",
+        "accepts_missing_values": true,
+        "parameter_count": 120384032,
+        "architecture": "Hybrid DHF Transformer (24T+12C, d=560, patch=16)"
+      },
+      "runtime": {
+        "framework": "torch",
+        "dtypes": [
+          "float32",
+          "bfloat16"
+        ],
+        "devices": [
+          "cpu",
+          "cuda",
+          "mps"
+        ]
+      },
+      "metadata": {
+        "license": "CC-BY-NC-4.0",
+        "non_commercial_only": true
+      }
+    },
+    "tsfm-1-224m-v1": {
+      "manifest_version": 1,
+      "model_id": "tsfm-1",
+      "revision": "tsfm-1-224m-v1",
+      "implementation": "tsfm1_dhf_v1",
+      "config_file": "config.json",
+      "weights_file": "model.safetensors",
+      "files": {
+        "config.json": {
+          "sha256": "1b6f6e94612d8e3ecf27ac6d1e798d3826657a9e80ab6ba428435a212efaf2fb",
+          "size": 480
+        },
+        "model.safetensors": {
+          "sha256": "648359475e718706df5d4ed458722982f02dbc756e59cc7767e4927e3a5828bf",
+          "size": 894831008
+        }
+      },
+      "spec": {
+        "min_context": 1,
+        "max_context": 32768,
+        "max_horizon": 720,
+        "quantile_levels": [
+          0.01,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          0.99
+        ],
+        "point_statistic": "median",
+        "accepts_missing_values": true,
+        "parameter_count": 223698432,
+        "architecture": "Hybrid DHF Transformer (24T+12C, d=768, patch=16)"
+      },
+      "runtime": {
+        "framework": "torch",
+        "dtypes": [
+          "float32",
+          "bfloat16"
+        ],
+        "devices": [
+          "cpu",
+          "cuda",
+          "mps"
+        ]
+      },
+      "metadata": {
+        "license": "CC-BY-NC-4.0",
+        "non_commercial_only": true
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+include LICENSE README.md MODEL_CARD.md
+prune tests
